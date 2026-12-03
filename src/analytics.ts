@@ -2,8 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Google Analytics 4. Loads only when VITE_GA_MEASUREMENT_ID (e.g. G-ABC123XYZ)
- * is set at build time, e.g. in the Vercel project's Environment Variables.
+ * Google Analytics 4. Uses the site's measurement ID; VITE_GA_MEASUREMENT_ID can
+ * override it at build time (set it to "off" to disable).
  */
 
 declare global {
@@ -13,7 +13,8 @@ declare global {
   }
 }
 
-const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+const measurementId =
+  (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) || 'G-VBGXMLRJQT';
 
 export function initAnalytics(): void {
   if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
