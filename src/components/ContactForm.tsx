@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { InquiryInput, InquiryResponse } from '../types';
 import OpportunitySelect from './OpportunitySelect';
+import { trackEvent } from '../analytics';
 
 interface ContactFormProps {
   selectedType: string | null;
@@ -56,6 +57,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
       const rawResult = (await response.json().catch(() => null)) as InquiryResponse | null;
       if (!rawResult) throw new Error('The inquiry service is currently offline. Please retry momentarily.');
       if (rawResult.success) {
+        trackEvent('generate_lead', { opportunity_type: formData.opportunityType });
         setSuccessMessage(rawResult.message || 'Inquiry received. Our team will review your submission and follow up directly.');
       } else {
         throw new Error(rawResult.message || 'Inquiry submission encountered an unexpected issue.');
