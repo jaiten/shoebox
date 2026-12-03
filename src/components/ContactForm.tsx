@@ -53,8 +53,8 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (!response.ok) throw new Error('The inquiry service is currently offline. Please retry momentarily.');
-      const rawResult = await response.json() as InquiryResponse;
+      const rawResult = (await response.json().catch(() => null)) as InquiryResponse | null;
+      if (!rawResult) throw new Error('The inquiry service is currently offline. Please retry momentarily.');
       if (rawResult.success) {
         setSuccessMessage(rawResult.message || 'Inquiry received. Our team will review your submission and follow up directly.');
       } else {

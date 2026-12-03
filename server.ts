@@ -8,6 +8,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import net from 'net';
 import { createServer as createViteServer } from 'vite';
+import { processInquiry } from './api/inquiry';
 
 // Load environmental parameters
 dotenv.config();
@@ -46,28 +47,8 @@ async function findAvailablePort(startPort: number): Promise<number> {
 
 // REST API endpoint: Strategic partnership inquiry submission
 app.post('/api/inquiry', async (req, res) => {
-  const { name, company, email, opportunityType, message } = req.body;
-
-  // Basic validation check
-  if (!name || !email || !opportunityType || !message) {
-    return res.status(400).json({
-      success: false,
-      message: 'All core submission fields (Name, Email, Opportunity Type, Message) are required.'
-    });
-  }
-
-  console.info('Inquiry received', {
-    name,
-    company: company || null,
-    email,
-    opportunityType,
-    messageLength: String(message).length,
-  });
-
-  return res.json({
-    success: true,
-    message: 'Inquiry received. Our team will review your submission and follow up directly.'
-  });
+  const result = await processInquiry(req.body);
+  res.status(result.status).json(result.body);
 });
 
 // Configure Vite middleware or production build output pipelines
