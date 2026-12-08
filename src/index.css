@@ -21,19 +21,32 @@
   --color-gold:       #c4a25a;
   --color-gold-light: #d4b472;
   --color-gold-dark:  #a6883d;
+
+  /* ----------------------------------------------------------------------
+     Motion: one easing curve and three durations for the whole site.
+     Only colour, opacity, and transform are ever transitioned — never
+     width/height/top/left, which force layout work on every frame.
+     ---------------------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ----------------------------------------------------------------------
+     Radius ladder. A nested surface steps down one rung from its parent.
+     ---------------------------------------------------------------------- */
+  --radius-chip:  6px;
+  --radius-inner: 10px;
+  --radius-card:  16px;
+  --radius-panel: 20px;
+}
+
+/* Durations, as custom properties so they stay in step across components. */
+:root {
+  --t-hover: 150ms;   /* hover, press, toggles */
+  --t-overlay: 200ms; /* menus, dropdowns, modals */
+  --t-enter: 400ms;   /* entrances */
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-/* Luxury photo hover styles — color-first, vivid on hover */
-.luxury-image {
-  filter: brightness(0.92) saturate(1.05);
-  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.luxury-image:hover {
-  filter: brightness(1.05) saturate(1.2) contrast(1.04);
 }
 
 /* Scroll progress bar — gold gradient */
@@ -48,56 +61,55 @@ html {
   pointer-events: none;
 }
 
-/* Gold shimmer text */
-@keyframes gold-shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position:  200% center; }
+/* ---------------------------------------------------------------------------
+   Section label — the one repeated signature on the page, so it gets one
+   definition rather than a hand-rolled rule-plus-caps in every component.
+   Each one marks a section that has its own URL, which is the job that earns
+   it a place; sub-blocks inside a section use plain text instead.
+   --------------------------------------------------------------------------- */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
 }
-.gold-shimmer {
-  background: linear-gradient(90deg, #a6883d 0%, #f0d090 40%, #c4a25a 60%, #a6883d 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gold-shimmer 4s linear infinite;
-}
-
-/* Animated drift for ambient glow blobs */
-@keyframes drift {
-  0%   { transform: translate(0%, 0%) scale(1); }
-  33%  { transform: translate(4%, -4%) scale(1.06); }
-  66%  { transform: translate(-3%, 3%) scale(1.03); }
-  100% { transform: translate(0%, 0%) scale(1); }
-}
-.animate-drift {
-  animation: drift 20s ease-in-out infinite;
-}
-
-/* Scroll indicator bounce */
-@keyframes scroll-bounce {
-  0%, 100% { transform: translateY(0);   opacity: 0.6; }
-  50%       { transform: translateY(8px); opacity: 1;   }
-}
-.animate-scroll-bounce {
-  animation: scroll-bounce 2s ease-in-out infinite;
+.section-label::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5px;
+  background: var(--color-gold);
 }
 
-/* Gold pulse glow for accent dots */
-@keyframes gold-pulse {
-  0%, 100% { box-shadow: 0 0 0 0   rgba(196, 162, 90, 0.5); }
-  50%       { box-shadow: 0 0 0 6px rgba(196, 162, 90, 0);   }
-}
-.animate-gold-pulse {
-  animation: gold-pulse 2.5s ease-in-out infinite;
+/* A quiet column heading: same family, a step down, no rule, no shouting. */
+.field-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-/* CSS reveal-up fallback */
-@keyframes reveal-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Figures read as data: one width per digit, so columns stay aligned. */
+.figure {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
-.reveal-up {
-  animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+/* Hairline rule that wipes in on hover without animating width. */
+.wipe-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-enter) var(--ease-standard);
+}
+.group:hover .wipe-rule,
+.wipe-rule[data-active="true"] {
+  transform: scaleX(1);
 }
 
 /* Shared finish: warm surfaces, restrained motion, and clear keyboard focus. */
@@ -111,12 +123,20 @@ button { cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
   outline: 2px solid #b38d45;
-  outline-offset: 5px;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
+
+/* Lucide ships a 2px stroke; 1.5 reads lighter beside a serif display face. */
+svg[class*="lucide"] { stroke-width: 1.5; }
+
 .site-header button { border-radius: 999px; }
-.site-header { transition: background-color .4s ease, box-shadow .4s ease; }
+.site-header {
+  transition: background-color var(--t-overlay) var(--ease-standard),
+              box-shadow var(--t-overlay) var(--ease-standard);
+}
 .hero-title { font-size: clamp(2.6rem, 5.7vw, 5rem); }
 .hero-image { filter: brightness(.82) saturate(.75); object-position: 65% center; }
 .hero-shade {
@@ -125,12 +145,24 @@ p { text-wrap: pretty; }
 }
 .mandate-card {
   background: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
-  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+  transition: background-color var(--t-hover) var(--ease-standard),
+              border-color var(--t-hover) var(--ease-standard),
+              box-shadow var(--t-hover) var(--ease-standard);
 }
 .mandate-card:hover {
   background-color: rgba(255,255,255,.035);
   border-color: rgba(216,191,136,.4);
   box-shadow: 0 16px 48px rgba(0,0,0,.12);
+}
+
+/* Light-surface card: one hover step, shared by every pale card on the page. */
+.surface-card {
+  transition: border-color var(--t-hover) var(--ease-standard),
+              box-shadow var(--t-hover) var(--ease-standard);
+}
+.surface-card:hover {
+  border-color: rgba(196,162,90,.45);
+  box-shadow: 0 18px 48px -24px rgba(26,57,41,.25);
 }
 #contact button[type="submit"] { border-radius: 999px; }
 #about { background: #f2f0e9; }

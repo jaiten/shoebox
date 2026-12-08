@@ -17,6 +17,8 @@ import {
   X,
 } from "lucide-react";
 import { PROJECTS_DATA } from "../data";
+import SectionLabel from "./SectionLabel";
+import { DURATION, EASE, riseIn, riseInAt } from "../motion";
 import { Project } from "../types";
 
 interface PortfolioProps {
@@ -111,19 +113,11 @@ export default function Portfolio({
     <section className="py-20 md:py-32 bg-[#faf8f2]" id="projects">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          {...riseIn}
           className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8 border-b border-[#1a3929]/12 pb-8"
         >
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
-              <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
-                Current Projects
-              </span>
-            </div>
+            <SectionLabel className="mb-4">Current Projects</SectionLabel>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#1a3929] mb-4">
               Real Assets. Long-Term Value.
             </h2>
@@ -144,34 +138,34 @@ export default function Portfolio({
               <motion.div
                 layout
                 key={project.id}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: DURATION.enter, ease: EASE }}
                 onClick={() => setSelectedProject(project)}
                 className="group cursor-pointer block"
               >
-                <div className="relative rounded-2xl aspect-[16/10] overflow-hidden bg-[#c4a25a]/10 mb-6 shadow-sm border border-[#1a3929]/8">
+                <div className="relative rounded-card aspect-[16/10] overflow-hidden bg-[#c4a25a]/10 mb-6 shadow-sm border border-[#1a3929]/8">
                   <img
                     src={project.imageUrl}
                     alt={project.title}
-                    className="w-full h-full object-cover brightness-90 saturate-105 group-hover:scale-[1.07] group-hover:brightness-108 group-hover:saturate-125 group-hover:contrast-105 transition-all duration-700 ease-in-out select-none"
+                    className="w-full h-full object-cover brightness-90 saturate-105 transition-transform duration-[400ms] ease-standard group-hover:scale-[1.03] select-none"
                   />
-                  <div className="absolute inset-0 bg-[#1a3929]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
-                    <span className="px-5 sm:px-8 py-3 sm:py-4 bg-[#c4a25a] text-[#1a3929] font-sans text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-widest text-center transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-xl">
+                  <div className="absolute inset-0 bg-[#1a3929]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-standard flex items-center justify-center p-4">
+                    <span className="px-5 sm:px-8 py-3 sm:py-4 bg-[#c4a25a] text-[#1a3929] font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-center translate-y-2 group-hover:translate-y-0 transition-transform duration-150 ease-standard shadow-xl rounded-chip">
                       View Asset Details
                     </span>
                   </div>
-                  <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-[#c4a25a] to-[#d4b472] transition-all duration-700 ease-out" />
+                  <div aria-hidden="true" className="wipe-rule absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-[#c4a25a] to-[#d4b472]" />
                 </div>
 
                 <div className="flex items-center gap-3 mb-2">
                   <span className="w-3 h-[1px] bg-[#c4a25a]" />
-                  <span className="font-sans text-[10px] font-bold text-[#1a3929]/75 uppercase tracking-[0.25em]">
+                  <span className="field-label text-[#1a3929]/75">
                     {project.location} | {project.category}
                   </span>
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-normal text-[#1a3929] tracking-tight group-hover:text-[#2d5a40] transition-colors">
+                <h3 className="font-serif text-xl sm:text-2xl md:text-3xl font-normal text-[#1a3929] tracking-tight group-hover:text-[#2d5a40] transition-colors duration-150 ease-standard">
                   {project.title}
                 </h3>
                 {project.subtitle && (
@@ -187,18 +181,10 @@ export default function Portfolio({
         {/* Beyond real estate: operating companies, AI, and venture positions */}
         <div className="mt-20 md:mt-28" id="investments">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            {...riseIn}
             className="max-w-3xl border-b border-[#1a3929]/12 pb-8 mb-12"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
-              <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
-                Beyond Real Estate
-              </span>
-            </div>
+            <SectionLabel className="mb-4">Beyond Real Estate</SectionLabel>
             <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-[#1a3929] mb-4">
               Operating Companies, AI, and Early-Stage Ventures.
             </h3>
@@ -213,21 +199,14 @@ export default function Portfolio({
             {otherInvestments.map((item, index) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.7,
-                  delay: index * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="group flex flex-col rounded-2xl border border-[#1a3929]/10 bg-white p-7 md:p-8 shadow-sm transition-all duration-500 hover:border-[#c4a25a]/45 hover:shadow-[0_18px_48px_-24px_rgba(26,57,41,0.25)]"
+                {...riseInAt(index)}
+                className="surface-card group flex flex-col rounded-card border border-[#1a3929]/10 bg-white p-7 md:p-8 shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1a3929] text-[#c4a25a] transition-colors duration-500 group-hover:bg-[#c4a25a] group-hover:text-[#1a3929]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1a3929] text-[#c4a25a] transition-colors duration-150 ease-standard group-hover:bg-[#c4a25a] group-hover:text-[#1a3929]">
                     <item.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#1a3929]/70">
+                  <span className="field-label text-[#1a3929]/70">
                     {item.label}
                   </span>
                 </div>
@@ -255,10 +234,13 @@ export default function Portfolio({
 
                 <button
                   onClick={() => onSelectOpportunityType(item.type)}
-                  className="mt-7 self-start flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-widest text-[#1a3929] transition-all duration-300 hover:gap-4 hover:text-[#c4a25a] cursor-pointer"
+                  className="mt-7 self-start flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#1a3929] transition-colors duration-150 ease-standard hover:text-[#c4a25a] cursor-pointer"
                 >
                   {item.cta}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 transition-transform duration-150 ease-standard group-hover:translate-x-1"
+                  />
                 </button>
               </motion.div>
             ))}
@@ -266,11 +248,8 @@ export default function Portfolio({
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 md:mt-12 rounded-2xl border border-dashed border-[#1a3929]/20 p-6 sm:p-8 flex items-center gap-4"
+          {...riseIn}
+          className="mt-10 md:mt-12 rounded-card border border-dashed border-[#1a3929]/20 p-6 sm:p-8 flex items-center gap-4"
         >
           <div className="p-3 bg-[#f2f0e9] text-[#1a3929] rounded-full flex-shrink-0">
             <Clock className="w-5 h-5" />
@@ -286,21 +265,12 @@ export default function Portfolio({
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl mt-16 md:mt-20 bg-white border border-[#1a3929]/8 shadow-sm overflow-hidden"
+          {...riseIn}
+          className="rounded-card mt-16 md:mt-20 bg-white border border-[#1a3929]/8 shadow-sm overflow-hidden"
         >
           <div className="h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-[#1a3929]" />
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 md:gap-10 p-5 sm:p-6 md:p-12">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
-                <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
-                  Partner With Shoebox Investments
-                </span>
-              </div>
               <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-[#1a3929] mb-5">
                 Capital, strategy, and long-term partnership for quality
                 projects.
@@ -318,10 +288,8 @@ export default function Portfolio({
               </p>
             </div>
 
-            <div className="bg-[#f2f0e9] border border-[#1a3929]/8 p-5 sm:p-6 md:p-8">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-[#1a3929] mb-5">
-                We Are Interested In
-              </p>
+            <div className="rounded-inner bg-[#f2f0e9] p-5 sm:p-6 md:p-8">
+              <p className="field-label text-[#1a3929] mb-5">We Are Interested In</p>
               <div className="grid grid-cols-1 gap-3">
                 {partnerInterests.map((interest) => (
                   <div key={interest} className="flex items-start gap-3">
@@ -335,12 +303,12 @@ export default function Portfolio({
 
               <button
                 onClick={onPartnerClick}
-                className="mt-8 relative overflow-hidden w-full px-5 sm:px-6 py-4 bg-[#1a3929] text-white font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-widest transition-all duration-300 active:scale-[0.99] group cursor-pointer"
+                className="mt-8 relative overflow-hidden w-full px-5 sm:px-6 py-4 bg-[#1a3929] text-white font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-widest transition-transform duration-150 ease-standard active:scale-[0.99] group cursor-pointer rounded-full"
               >
-                <span className="relative z-10 group-hover:text-[#1a3929] transition-colors duration-300">
+                <span className="relative z-10 group-hover:text-[#1a3929] transition-colors duration-150 ease-standard">
                   Have a Project You&apos;d Like to Discuss?
                 </span>
-                <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />
               </button>
             </div>
           </div>
@@ -358,11 +326,11 @@ export default function Portfolio({
               />
 
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 30, scale: 0.95 }}
-                transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                className="relative bg-white text-[#1a3929] max-w-4xl w-full max-h-[94vh] overflow-hidden shadow-2xl z-10 border border-[#1a3929]/8"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: DURATION.overlay, ease: EASE }}
+                className="relative bg-white text-[#1a3929] max-w-4xl w-full max-h-[94vh] overflow-hidden rounded-panel shadow-2xl z-10 border border-[#1a3929]/8"
               >
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-[#1a3929] z-20" />
 
@@ -374,13 +342,13 @@ export default function Portfolio({
                   />
                   <button
                     onClick={() => setSelectedProject(null)}
-                    className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 bg-[#1a3929]/80 hover:bg-[#1a3929] text-white transition-all cursor-pointer rounded-full"
+                    className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 bg-[#1a3929]/80 hover:bg-[#1a3929] text-white transition-colors duration-150 ease-standard cursor-pointer rounded-full"
                     aria-label="Close details"
                   >
                     <X className="w-5 h-5" />
                   </button>
                   <div className="absolute bottom-0 left-0 p-4 sm:p-6 md:p-8 text-white bg-gradient-to-t from-[#0e2116] to-transparent w-full">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#c4a25a]/30 backdrop-blur-sm text-[#d4b472] text-[10px] font-sans font-bold tracking-[0.2em] uppercase mb-2">
+                    <span className="inline-flex items-center gap-2 rounded-chip px-3 py-1 bg-[#c4a25a]/30 backdrop-blur-sm text-[#d4b472] field-label mb-2">
                       {selectedProject.category}
                     </span>
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-semibold tracking-tight">
@@ -396,7 +364,7 @@ export default function Portfolio({
 
                 <div className="p-4 sm:p-6 md:p-10 space-y-6 md:space-y-8 overflow-y-auto max-h-[calc(94vh-15rem)] sm:max-h-[calc(94vh-18rem)]">
                   <div>
-                    <h4 className="font-sans text-xs font-bold uppercase tracking-widest text-[#c4a25a] mb-3">
+                    <h4 className="field-label text-[#c4a25a] mb-3">
                       Asset Overview
                     </h4>
                     <p className="font-serif text-neutral-600 leading-relaxed text-base md:text-lg">
@@ -406,14 +374,14 @@ export default function Portfolio({
 
                   {selectedProject.highlights && (
                     <div>
-                      <h4 className="font-sans text-xs font-bold uppercase tracking-widest text-[#c4a25a] mb-4">
+                      <h4 className="field-label text-[#c4a25a] mb-4">
                         Project Highlights
                       </h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {selectedProject.highlights.map((highlight) => (
                           <div
                             key={highlight}
-                            className="flex items-start gap-3 p-3 bg-[#f2f0e9] border border-[#1a3929]/6"
+                            className="flex items-start gap-3 rounded-chip bg-[#f2f0e9] p-3"
                           >
                             <Check className="w-4 h-4 mt-0.5 text-[#c4a25a] flex-shrink-0" />
                             <span className="font-serif text-sm text-neutral-600 leading-relaxed">
@@ -429,7 +397,7 @@ export default function Portfolio({
                     selectedProject.disclaimer) && (
                     <div className="space-y-4">
                       {selectedProject.interestTitle && (
-                        <div className="bg-[#1a3929] text-white p-4 sm:p-6">
+                        <div className="rounded-inner bg-[#1a3929] text-white p-4 sm:p-6">
                           <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#c4a25a] mb-2">
                             {selectedProject.interestTitle}
                           </p>
@@ -450,11 +418,11 @@ export default function Portfolio({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[#1a3929]/10 pt-6">
                     <div className="flex items-center gap-3">
-                      <div className="p-3 bg-[#f2f0e9] text-[#1a3929] rounded">
+                      <div className="rounded-chip bg-[#f2f0e9] p-3 text-[#1a3929]">
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="font-sans text-[10px] text-[#c4a25a] font-bold uppercase tracking-wider">
+                        <p className="field-label text-[#c4a25a]">
                           Geography
                         </p>
                         <p className="font-sans text-sm font-semibold text-[#1a3929]">
@@ -463,11 +431,11 @@ export default function Portfolio({
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="p-3 bg-[#f2f0e9] text-[#1a3929] rounded">
+                      <div className="rounded-chip bg-[#f2f0e9] p-3 text-[#1a3929]">
                         <Layers className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="font-sans text-[10px] text-[#c4a25a] font-bold uppercase tracking-wider">
+                        <p className="field-label text-[#c4a25a]">
                           Sector Specification
                         </p>
                         <p className="font-sans text-sm font-semibold text-[#1a3929]">
@@ -480,12 +448,12 @@ export default function Portfolio({
                   <div className="flex justify-end pt-2">
                     <button
                       onClick={() => setSelectedProject(null)}
-                      className="relative overflow-hidden w-full sm:w-auto px-6 py-3 bg-[#1a3929] text-white font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-widest transition-all cursor-pointer group"
+                      className="relative overflow-hidden w-full sm:w-auto px-6 py-3 bg-[#1a3929] text-white font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-widest transition-transform duration-150 ease-standard active:scale-[0.99] cursor-pointer group rounded-full"
                     >
-                      <span className="relative z-10 group-hover:text-[#1a3929] transition-colors duration-300">
+                      <span className="relative z-10 group-hover:text-[#1a3929] transition-colors duration-150 ease-standard">
                         Acknowledge &amp; Return
                       </span>
-                      <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                      <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />
                     </button>
                   </div>
                 </div>

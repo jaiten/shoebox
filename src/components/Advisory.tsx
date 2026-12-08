@@ -5,6 +5,8 @@
 
 import { motion } from 'motion/react';
 import { ArrowRight, Compass, Map, TrendingUp } from 'lucide-react';
+import SectionLabel from './SectionLabel';
+import { riseIn, riseInAt } from '../motion';
 
 interface AdvisoryProps {
   /** Scrolls to the contact form with the advisory enquiry type preselected. */
@@ -60,18 +62,10 @@ export default function Advisory({ onEnquire }: AdvisoryProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          {...riseIn}
           className="max-w-3xl border-b border-[#1a3929]/12 pb-10 mb-14 md:mb-16"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
-            <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
-              Advisory & Mentoring
-            </span>
-          </div>
+          <SectionLabel className="mb-4">Advisory &amp; Mentoring</SectionLabel>
           <h2
             id="advisory-heading"
             className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#1a3929] mb-6 leading-[1.14]"
@@ -94,17 +88,14 @@ export default function Advisory({ onEnquire }: AdvisoryProps) {
           {PILLARS.map((pillar, index) => (
             <motion.div
               key={pillar.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="group flex flex-col rounded-2xl border border-[#1a3929]/10 bg-[#faf8f2] p-7 md:p-8 transition-all duration-500 hover:border-[#c4a25a]/45 hover:shadow-[0_18px_48px_-24px_rgba(26,57,41,0.25)]"
+              {...riseInAt(index)}
+              className="surface-card group flex flex-col rounded-card border border-[#1a3929]/10 bg-[#faf8f2] p-7 md:p-8"
             >
               <div className="flex items-center justify-between mb-6">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1a3929] text-[#c4a25a] transition-colors duration-500 group-hover:bg-[#c4a25a] group-hover:text-[#1a3929]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1a3929] text-[#c4a25a] transition-colors duration-150 ease-standard group-hover:bg-[#c4a25a] group-hover:text-[#1a3929]">
                   <pillar.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="font-serif text-4xl leading-none text-[#1a3929]/15 transition-colors duration-500 group-hover:text-[#c4a25a]/55">
+                <span className="figure font-serif text-4xl leading-none text-[#1a3929]/15 transition-colors duration-150 ease-standard group-hover:text-[#c4a25a]/55">
                   {pillar.number}
                 </span>
               </div>
@@ -132,18 +123,13 @@ export default function Advisory({ onEnquire }: AdvisoryProps) {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 md:mt-10 overflow-hidden rounded-2xl border border-[#1a3929]/8 bg-[#1a3929] text-white"
+          {...riseIn}
+          className="mt-8 md:mt-10 overflow-hidden rounded-card border border-[#1a3929]/8 bg-[#1a3929] text-white"
         >
           <div className="h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-[#1a3929]" />
           <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 p-6 sm:p-8 md:p-12">
             <div>
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-[#c4a25a] mb-6">
-                Who We Work With
-              </p>
+              <p className="field-label text-[#c4a25a] mb-6">Who We Work With</p>
               <ul className="space-y-3.5">
                 {AUDIENCE.map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -160,13 +146,11 @@ export default function Advisory({ onEnquire }: AdvisoryProps) {
             </div>
 
             <div className="lg:border-l lg:border-white/10 lg:pl-10">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-[#c4a25a] mb-6">
-                How Engagements Work
-              </p>
+              <p className="field-label text-[#c4a25a] mb-6">How Engagements Work</p>
               <dl className="space-y-5">
                 {FORMATS.map(([title, body]) => (
                   <div key={title}>
-                    <dt className="font-sans text-[13px] font-bold uppercase tracking-[0.14em] text-white">
+                    <dt className="field-label text-[13px] text-white">
                       {title}
                     </dt>
                     <dd className="mt-1.5 font-serif text-sm leading-relaxed text-white/80">
@@ -178,12 +162,12 @@ export default function Advisory({ onEnquire }: AdvisoryProps) {
 
               <button
                 onClick={onEnquire}
-                className="rounded-full relative overflow-hidden mt-9 w-full px-6 py-4 bg-[#c4a25a] text-[#0e2116] font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.99] cursor-pointer group"
+                className="rounded-full relative overflow-hidden mt-9 w-full px-6 py-4 bg-[#c4a25a] text-[#0e2116] font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] transition-transform duration-150 ease-standard active:scale-[0.99] cursor-pointer group"
               >
-                <span className="relative z-10 flex items-center justify-center gap-2 group-hover:text-white transition-colors duration-300">
+                <span className="relative z-10 flex items-center justify-center gap-2 group-hover:text-white transition-colors duration-150 ease-standard">
                   Book a Conversation <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <span className="absolute inset-0 bg-[#0e2116] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[#0e2116] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />
               </button>
             </div>
           </div>

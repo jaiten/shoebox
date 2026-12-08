@@ -8,6 +8,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { AlertCircle, CheckCircle2, Loader2, Lock } from 'lucide-react';
 import type { InquiryResponse } from '../types';
 import { trackEvent } from '../analytics';
+import SectionLabel from './SectionLabel';
+import { DURATION, EASE, riseIn, riseInAt } from '../motion';
 
 export type LendingRequestType = 'borrow' | 'project';
 
@@ -78,10 +80,9 @@ function formatAmount(raw: string): string {
 }
 
 const fieldClass =
-  'w-full rounded-xl border border-[#1a3929]/15 bg-white px-3.5 py-3 font-sans text-[13px] leading-5 text-[#1a3929] placeholder:text-neutral-400 transition-colors duration-150 outline-none hover:border-[#1a3929]/30 focus:border-[#1a3929]/40 focus:ring-4 focus:ring-[#1a3929]/5 disabled:cursor-not-allowed disabled:opacity-50';
+  'w-full rounded-inner border border-[#1a3929]/15 bg-white px-3.5 py-3 font-sans text-[13px] leading-5 text-[#1a3929] placeholder:text-neutral-400 transition-colors duration-150 outline-none hover:border-[#1a3929]/30 focus:border-[#1a3929]/40 focus:ring-4 focus:ring-[#1a3929]/5 disabled:cursor-not-allowed disabled:opacity-50';
 
-const labelClass =
-  'font-sans text-[10px] font-bold uppercase tracking-wider mb-2 block text-[#1a3929]/80';
+const labelClass = 'field-label mb-2 block text-[#1a3929]/80';
 
 export default function LendingApplication({
   requestType,
@@ -189,18 +190,10 @@ export default function LendingApplication({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            {...riseIn}
             className="lg:col-span-4"
           >
-            <div className="flex items-center gap-3 mb-5">
-              <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
-              <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
-                Lending Application
-              </span>
-            </div>
+            <SectionLabel className="mb-5">Lending Application</SectionLabel>
             <h2
               id="apply-heading"
               className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] font-normal tracking-tight text-[#1a3929] mb-6 leading-[1.15]"
@@ -220,10 +213,8 @@ export default function LendingApplication({
                 ['Security', 'First and second mortgages'],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-baseline justify-between gap-4">
-                  <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#1a3929]/70">
-                    {label}
-                  </span>
-                  <span className="font-serif text-sm text-right text-neutral-700">{value}</span>
+                  <span className="field-label text-[#1a3929]/70">{label}</span>
+                  <span className="figure font-serif text-sm text-right text-neutral-700">{value}</span>
                 </div>
               ))}
             </div>
@@ -235,10 +226,7 @@ export default function LendingApplication({
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            {...riseInAt(1)}
             className="lg:col-span-8"
           >
             <AnimatePresence mode="wait">
@@ -248,8 +236,9 @@ export default function LendingApplication({
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
+                  transition={{ duration: DURATION.enter, ease: EASE }}
                   onSubmit={handleSubmit}
-                  className="relative rounded-2xl border border-[#1a3929]/10 bg-white p-5 sm:p-7 md:p-10 shadow-sm space-y-8"
+                  className="relative rounded-card border border-[#1a3929]/10 bg-white p-5 sm:p-7 md:p-10 shadow-sm space-y-8"
                 >
                   <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-[#1a3929]" />
 
@@ -262,7 +251,7 @@ export default function LendingApplication({
                       ] as const).map(([value, title, hint]) => (
                         <label
                           key={value}
-                          className={`cursor-pointer rounded-xl border p-4 transition-colors duration-150 ${
+                          className={`cursor-pointer rounded-inner border p-4 transition-colors duration-150 ease-standard ${
                             form.requestType === value
                               ? 'border-[#1a3929] bg-[#1a3929]/[0.04] ring-4 ring-[#1a3929]/5'
                               : 'border-[#1a3929]/15 hover:border-[#1a3929]/30'
@@ -295,7 +284,7 @@ export default function LendingApplication({
                   {error && (
                     <div
                       role="alert"
-                      className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
+                      className="flex items-start gap-3 rounded-inner border border-red-200 bg-red-50 p-4 text-red-800"
                     >
                       <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
                       <p className="font-serif text-xs leading-relaxed">{error}</p>
@@ -368,7 +357,7 @@ export default function LendingApplication({
                   </div>
 
                   <div className="border-t border-[#1a3929]/10 pt-7">
-                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#1a3929] mb-5">
+                    <p className="field-label text-[#1a3929] mb-5">
                       {isProject ? 'The Project' : 'The Loan'}
                     </p>
 
@@ -567,9 +556,9 @@ export default function LendingApplication({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="rounded-full relative overflow-hidden w-full bg-[#1a3929] py-5 font-sans text-xs font-bold uppercase tracking-widest text-white transition-all duration-300 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-neutral-400 cursor-pointer group flex items-center justify-center"
+                    className="rounded-full relative overflow-hidden w-full bg-[#1a3929] py-5 font-sans text-xs font-bold uppercase tracking-widest text-white transition-transform duration-150 ease-standard active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-neutral-400 cursor-pointer group flex items-center justify-center"
                   >
-                    <span className="relative z-10 flex items-center gap-2 group-hover:text-[#1a3929] transition-colors duration-300">
+                    <span className="relative z-10 flex items-center gap-2 group-hover:text-[#1a3929] transition-colors duration-150 ease-standard">
                       {loading ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -580,7 +569,7 @@ export default function LendingApplication({
                       )}
                     </span>
                     {!loading && (
-                      <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                      <span aria-hidden="true" className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />
                     )}
                   </button>
 
@@ -593,30 +582,29 @@ export default function LendingApplication({
               ) : (
                 <motion.div
                   key="lending-success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="relative overflow-hidden rounded-2xl border border-[#c4a25a]/20 bg-[#1a3929] p-5 sm:p-7 md:p-12 text-white shadow-xl space-y-8"
+                  transition={{ duration: DURATION.enter, ease: EASE }}
+                  className="relative overflow-hidden rounded-card border border-[#c4a25a]/20 bg-[#1a3929] p-5 sm:p-7 md:p-12 text-white shadow-xl space-y-8"
                 >
                   <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-[#c4a25a] via-[#d4b472] to-[#c4a25a]" />
                   <div className="space-y-4 border-b border-white/15 pb-6">
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="h-6 w-6 shrink-0 text-[#c4a25a]" aria-hidden="true" />
-                      <span className="font-sans text-[11px] font-bold uppercase tracking-[0.25em] text-[#c4a25a]">
-                        Application Received
-                      </span>
+                      <span className="field-label text-[#c4a25a]">Application Received</span>
                     </div>
                     <p className="font-serif text-sm md:text-base leading-relaxed text-white/90">
                       {success}
                     </p>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <span className="font-sans text-[10px] font-semibold uppercase tracking-wider text-white/80">
+                    <span className="field-label text-white/80">
                       We will review the details and come back to you directly.
                     </span>
                     <button
                       onClick={handleReset}
-                      className="rounded-full border border-[#c4a25a]/50 px-6 py-3 font-sans text-[10px] font-bold uppercase tracking-widest text-[#c4a25a] transition-all hover:border-[#c4a25a] hover:bg-[#c4a25a]/10 cursor-pointer"
+                      className="rounded-full border border-[#c4a25a]/50 px-6 py-3 font-sans text-[11px] font-bold uppercase tracking-widest text-[#c4a25a] transition-colors duration-150 ease-standard hover:border-[#c4a25a] hover:bg-[#c4a25a]/10 cursor-pointer"
                     >
                       Submit Another
                     </button>

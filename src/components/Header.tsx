@@ -8,6 +8,7 @@ import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Logo from './Logo';
 import { NAV_ROUTES } from '../routes';
+import { EASE, DURATION } from '../motion';
 
 interface HeaderProps {
   onPartnerClick: () => void;
@@ -49,7 +50,7 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
       />
 
       <nav
-        className={`site-header fixed top-0 w-full h-20 md:h-24 z-50 transition-all duration-500 ${
+        className={`site-header fixed top-0 w-full h-20 md:h-24 z-50 ${
           scrolled
             ? 'bg-[#faf8f2]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(26,57,41,0.06)] border-b border-[#1A3929]/8'
             : 'bg-[#faf8f2]/95 backdrop-blur-xl border-b border-black/5'
@@ -59,7 +60,7 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
         <div className="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 md:px-12 w-full h-full gap-2 sm:gap-3">
           <a
             href="/"
-            className="w-[50%] max-w-[12rem] sm:w-56 sm:max-w-none lg:w-52 xl:w-64 flex items-center justify-start select-none transition-opacity hover:opacity-80 shrink-0"
+            className="w-[50%] max-w-[12rem] sm:w-56 sm:max-w-none lg:w-52 xl:w-64 flex items-center justify-start select-none transition-opacity duration-150 ease-standard hover:opacity-80 shrink-0"
             onClick={(e) => { e.preventDefault(); handleNavClick('/'); }}
             aria-label="Shoebox Investments — home"
           >
@@ -75,14 +76,15 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
                   href={route.path}
                   onClick={(e) => { e.preventDefault(); handleNavClick(route.path); }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative group font-sans text-[12px] xl:text-[13px] font-semibold tracking-wider transition-colors duration-300 uppercase cursor-pointer py-1 whitespace-nowrap ${
+                  className={`relative group font-sans text-[12px] xl:text-[13px] font-semibold tracking-wider transition-colors duration-150 ease-standard uppercase cursor-pointer py-1 whitespace-nowrap ${
                     isActive ? 'text-[#1A3929]' : 'text-neutral-700 hover:text-[#1A3929]'
                   }`}
                 >
                   {route.label}
                   <span
-                    className={`absolute bottom-0 left-0 h-[1.5px] bg-[#c4a25a] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    aria-hidden="true"
+                    className={`absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-[#c4a25a] transition-transform duration-150 ease-standard ${
+                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
                 </a>
@@ -90,17 +92,17 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
             })}
             <button
               onClick={onPartnerClick}
-              className="relative overflow-hidden px-5 xl:px-6 py-3 bg-[#1A3929] text-white font-sans text-[11px] xl:text-xs font-bold uppercase tracking-widest transition-all duration-300 active:scale-95 group cursor-pointer whitespace-nowrap"
+              className="relative overflow-hidden px-5 xl:px-6 py-3 bg-[#1A3929] text-white font-sans text-[11px] xl:text-xs font-bold uppercase tracking-widest transition-transform duration-150 ease-standard active:scale-[0.98] group cursor-pointer whitespace-nowrap"
             >
-              <span className="relative z-10 group-hover:text-[#1A3929] transition-colors duration-300">PARTNER WITH US</span>
-              <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+              <span className="relative z-10 group-hover:text-[#1A3929] transition-colors duration-150 ease-standard">PARTNER WITH US</span>
+              <span aria-hidden="true" className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />
             </button>
           </div>
 
           <div className="flex lg:hidden items-center gap-2 shrink-0">
             <button
               onClick={onPartnerClick}
-              className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#1A3929] text-white font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
+              className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#1A3929] text-white font-sans text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
             >
               Contact
             </button>
@@ -119,10 +121,10 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: DURATION.overlay, ease: EASE }}
               id="mobile-navigation"
               className="lg:hidden absolute top-20 md:top-24 left-0 w-full bg-white border-b border-[#1A3929]/10 shadow-lg z-40 py-5 px-4 sm:px-6"
             >
@@ -131,9 +133,9 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
                   <motion.a
                     key={route.path}
                     href={route.path}
-                    initial={{ opacity: 0, x: -12 }}
+                    initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.06 }}
+                    transition={{ delay: Math.min(i, 5) * 0.05, duration: DURATION.hover, ease: EASE }}
                     onClick={(e) => { e.preventDefault(); handleNavClick(route.path); }}
                     aria-current={route.sectionId === activeSectionId ? 'page' : undefined}
                     className={`text-left py-2 font-sans text-md font-semibold tracking-wider transition-colors uppercase ${
@@ -146,11 +148,11 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
                   </motion.a>
                 ))}
                 <motion.button
-                  initial={{ opacity: 0, x: -12 }}
+                  initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: NAV_ROUTES.length * 0.06 }}
+                  transition={{ delay: 0.25, duration: DURATION.hover, ease: EASE }}
                   onClick={() => { setIsOpen(false); onPartnerClick(); }}
-                  className="w-full text-center py-4 bg-[#1A3929] text-white font-sans text-sm font-bold uppercase tracking-widest hover:bg-[#c4a25a] transition-all mt-2"
+                  className="w-full text-center py-4 bg-[#1A3929] text-white font-sans text-sm font-bold uppercase tracking-widest hover:bg-[#c4a25a] transition-colors duration-150 ease-standard mt-2"
                 >
                   PARTNER WITH US
                 </motion.button>

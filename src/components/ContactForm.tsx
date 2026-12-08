@@ -9,6 +9,8 @@ import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { InquiryInput, InquiryResponse } from '../types';
 import OpportunitySelect from './OpportunitySelect';
 import { trackEvent } from '../analytics';
+import SectionLabel from './SectionLabel';
+import { DURATION, EASE, riseIn, riseInAt } from '../motion';
 
 interface ContactFormProps {
   selectedType: string | null;
@@ -76,26 +78,18 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
     onClearType();
   };
 
-  const inputClass = 'w-full bg-transparent border-0 border-b border-[#1a3929]/25 focus:border-[#1a3929] text-[#1a3929] placeholder:text-neutral-500 focus:ring-0 py-3.5 px-0 font-serif text-sm transition-colors duration-300 outline-none';
+  const inputClass = 'w-full bg-transparent border-0 border-b border-[#1a3929]/25 focus:border-[#1a3929] text-[#1a3929] placeholder:text-neutral-500 focus:ring-0 py-3.5 px-0 font-serif text-sm transition-colors duration-150 ease-standard outline-none';
 
   return (
     <section className="py-20 md:py-32 bg-white border-t border-black/5" id="contact">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-24">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            {...riseIn}
             className="md:col-span-4 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
-                <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
-                  CONTACT
-                </span>
-              </div>
+              <SectionLabel className="mb-6">Contact</SectionLabel>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[#1a3929] mb-6 md:mb-8 leading-[1.15]">
                 Let&apos;s Start a Conversation.
               </h2>
@@ -105,7 +99,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
             </div>
 
             <div className="space-y-6 pt-6 border-t border-[#1a3929]/10">
-              <p className="font-sans text-xs font-bold uppercase tracking-widest text-[#1a3929]">
+              <p className="field-label text-[#1a3929]">
                 Head Office &amp; Market Focus
               </p>
               <div className="grid grid-cols-1 gap-5 font-serif text-xs text-neutral-700">
@@ -115,9 +109,9 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                   { region: 'MSP ACQUISITIONS', city: 'Vancouver, Toronto, Miami, New York, and Los Angeles' },
                 ].map((office) => (
                   <div key={office.region} className="flex items-start gap-3 group">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#c4a25a] mt-1 flex-shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#c4a25a] mt-1.5 flex-shrink-0 opacity-70" />
                     <div>
-                      <strong className="font-sans font-semibold text-[#1a3929] uppercase tracking-wider block text-[10px] mb-0.5">{office.region}</strong>
+                      <strong className="field-label block text-[#1a3929] mb-1">{office.region}</strong>
                       {office.city}
                     </div>
                   </div>
@@ -127,10 +121,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            {...riseInAt(1)}
             className="md:col-span-7 md:col-start-6"
           >
             <AnimatePresence mode="wait">
@@ -140,8 +131,9 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
+                  transition={{ duration: DURATION.enter, ease: EASE }}
                   onSubmit={handleSubmit}
-                  className="rounded-2xl space-y-8 bg-[#f2f0e9] p-5 sm:p-6 md:p-14 border border-[#1a3929]/10 shadow-sm relative"
+                  className="rounded-card space-y-8 bg-[#f2f0e9] p-5 sm:p-6 md:p-14 border border-[#1a3929]/10 shadow-sm relative"
                 >
                   <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-[#1a3929]" />
 
@@ -150,7 +142,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                   </h3>
 
                   {errorString && (
-                    <div className="p-4 bg-red-50 border border-red-200 text-red-800 flex items-start gap-3 rounded">
+                    <div className="flex items-start gap-3 rounded-inner border border-red-200 bg-red-50 p-4 text-red-800">
                       <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-600" />
                       <p className="font-serif text-xs leading-relaxed">{errorString}</p>
                     </div>
@@ -158,13 +150,13 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     <div>
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-wider mb-2 block text-[#1a3929]/80">
+                      <label className="field-label mb-2 block text-[#1a3929]/80">
                         Full Name <span className="font-normal">*</span>
                       </label>
                       <input type="text" name="name" value={formData.name} onChange={handleInputChange} placeholder="John Doe" className={inputClass} required disabled={loading} />
                     </div>
                     <div>
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-wider mb-2 block text-[#1a3929]/80">
+                      <label className="field-label mb-2 block text-[#1a3929]/80">
                         Company
                       </label>
                       <input type="text" name="company" value={formData.company} onChange={handleInputChange} placeholder="Your Company Inc." className={inputClass} disabled={loading} />
@@ -173,7 +165,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     <div>
-                      <label className="font-sans text-[10px] font-bold uppercase tracking-wider mb-2 block text-[#1a3929]/80">
+                      <label className="field-label mb-2 block text-[#1a3929]/80">
                         Email Address <span className="font-normal">*</span>
                       </label>
                       <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="johndoe@email.com" className={inputClass} required disabled={loading} />
@@ -186,7 +178,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                   </div>
 
                   <div>
-                    <label className="font-sans text-[10px] font-bold uppercase tracking-wider mb-2 block text-[#1a3929]/80">
+                    <label className="field-label mb-2 block text-[#1a3929]/80">
                       Tell Us More <span className="font-normal">*</span>
                     </label>
                     <textarea
@@ -204,21 +196,22 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                   <button
                     type="submit"
                     disabled={loading}
-                    className="relative overflow-hidden w-full bg-[#1a3929] text-white disabled:bg-neutral-400 disabled:cursor-not-allowed py-5 font-sans text-xs font-bold uppercase tracking-widest transition-all duration-300 active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer group"
+                    className="relative overflow-hidden w-full bg-[#1a3929] text-white disabled:bg-neutral-400 disabled:cursor-not-allowed py-5 font-sans text-xs font-bold uppercase tracking-widest transition-transform duration-150 ease-standard active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer group"
                   >
-                    <span className="relative z-10 flex items-center gap-2 group-hover:text-[#1a3929] transition-colors duration-300">
+                    <span className="relative z-10 flex items-center gap-2 group-hover:text-[#1a3929] transition-colors duration-150 ease-standard">
                       {loading ? <><Loader2 className="w-4 h-4 animate-spin" />SUBMITTING INQUIRY...</> : 'SUBMIT INQUIRY'}
                     </span>
-                    {!loading && <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />}
+                    {!loading && <span aria-hidden="true" className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />}
                   </button>
                 </motion.form>
               ) : (
                 <motion.div
                   key="submission-success-key"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="bg-[#1a3929] text-white p-5 sm:p-6 md:p-12 border border-[#c4a25a]/20 shadow-xl space-y-8 font-sans relative overflow-hidden"
+                  transition={{ duration: DURATION.enter, ease: EASE }}
+                  className="rounded-card bg-[#1a3929] text-white p-5 sm:p-6 md:p-12 border border-[#c4a25a]/20 shadow-xl space-y-8 font-sans relative overflow-hidden"
                 >
                   <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-[#c4a25a] via-[#d4b472] to-[#c4a25a]" />
                   <div className="space-y-4 border-b border-white/15 pb-6">
@@ -232,11 +225,11 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                       {successMessage}
                     </p>
                   </div>
-                  <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-semibold tracking-wider">
-                    <span className="uppercase text-white/80">A member of our team will respond directly.</span>
+                  <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <span className="field-label text-white/80">A member of our team will respond directly.</span>
                     <button
                       onClick={handleResetForm}
-                      className="px-6 py-3 border border-[#c4a25a]/50 hover:border-[#c4a25a] hover:bg-[#c4a25a]/10 text-[#c4a25a] font-sans text-[10px] font-bold uppercase tracking-widest transition-all cursor-pointer"
+                      className="rounded-full border border-[#c4a25a]/50 px-6 py-3 font-sans text-[11px] font-bold uppercase tracking-widest text-[#c4a25a] transition-colors duration-150 ease-standard hover:border-[#c4a25a] hover:bg-[#c4a25a]/10 cursor-pointer"
                     >
                       FILE ANOTHER INQUIRY
                     </button>

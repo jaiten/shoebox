@@ -41,25 +41,17 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
   };
 
   const linkClass =
-    "text-left text-xs font-semibold text-[#8fbc9e] hover:text-white transition-colors duration-200";
+    "text-left text-[13px] font-medium text-[#8fbc9e] hover:text-white transition-colors duration-150 ease-standard";
 
   return (
     <footer className="bg-[#1a3929] text-white relative overflow-hidden">
-      <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none opacity-50"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(196,162,90,0.06) 0%, transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-[#1a3929]" />
 
       <div className="w-full py-16 md:py-20 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10 md:gap-12 relative">
         <div className="max-w-md">
           <button
             onClick={handleScrollToTop}
-            className="font-sans text-lg sm:text-xl md:text-2xl font-bold tracking-wider text-[#c4a25a] uppercase block mb-4 md:mb-6 text-left cursor-pointer hover:text-[#d4b472] transition-colors duration-200"
+            className="font-sans text-lg sm:text-xl md:text-2xl font-bold tracking-[0.1em] text-[#c4a25a] uppercase block mb-4 md:mb-6 text-left cursor-pointer hover:text-[#d4b472] transition-colors duration-150 ease-standard"
           >
             SHOEBOX INVESTMENTS
           </button>
@@ -164,7 +156,7 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
       </div>
 
       <div className="border-t border-white/10 py-8 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left relative">
-        <p className="font-sans text-[10px] sm:text-[11px] text-[#a8cdb4] tracking-[0.16em] sm:tracking-wider font-semibold">
+        <p className="font-sans text-[11px] text-[#a8cdb4] tracking-[0.1em] font-medium">
           &copy; {new Date().getFullYear()} Shoebox Investments Inc. All Rights
           Reserved. Informational materials only. Not an offer to sell
           securities.
@@ -173,7 +165,7 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
         <div className="flex gap-6 items-center">
           <button
             onClick={() => setActiveDisclaimer("disclaimer")}
-            className="text-[#a8cdb4] hover:text-[#c4a25a] transition-colors duration-200"
+            className="text-[#a8cdb4] hover:text-[#c4a25a] transition-colors duration-150 ease-standard"
             title="Registered Protection Status"
           >
             <Shield className="w-5 h-5 opacity-60 hover:opacity-100" />
@@ -184,7 +176,7 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
               e.preventDefault();
               handleScrollToTop();
             }}
-            className="p-2 border border-[#c4a25a]/30 rounded-full hover:border-[#c4a25a] text-[#a8cdb4] hover:text-[#c4a25a] transition-all duration-200"
+            className="p-2 border border-[#c4a25a]/30 rounded-full hover:border-[#c4a25a] text-[#a8cdb4] hover:text-[#c4a25a] transition-colors duration-150 ease-standard"
             title="Scroll back to header"
           >
             <ChevronUp className="w-4 h-4" />
@@ -198,12 +190,12 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
             onClick={() => setActiveDisclaimer(null)}
             className="absolute inset-0 bg-[#0e2116]/80 backdrop-blur-sm"
           />
-          <div className="relative bg-white text-[#1a3929] max-w-md w-full p-5 sm:p-6 md:p-8 shadow-2xl border border-[#1a3929]/10 z-10 max-h-[90vh] overflow-y-auto">
+          <div className="relative rounded-card bg-white text-[#1a3929] max-w-md w-full p-5 sm:p-6 md:p-8 shadow-2xl border border-[#1a3929]/10 z-10 max-h-[90vh] overflow-y-auto">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#1a3929] via-[#c4a25a] to-transparent" />
 
             <div className="flex gap-3 items-center mb-4 border-b border-[#1a3929]/10 pb-3">
               <Info className="w-5 h-5 text-[#c4a25a]" />
-              <h3 className="font-sans font-bold text-sm tracking-widest uppercase text-[#1a3929]">
+              <h3 className="field-label text-[13px] text-[#1a3929]">
                 {
                   legalDisclosures[
                     activeDisclaimer as keyof typeof legalDisclosures
@@ -221,12 +213,12 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
             <div className="flex justify-end">
               <button
                 onClick={() => setActiveDisclaimer(null)}
-                className="relative overflow-hidden px-5 py-2.5 bg-[#1a3929] text-white font-sans text-[10px] font-bold uppercase tracking-wider transition-colors group cursor-pointer"
+                className="relative overflow-hidden rounded-full px-5 py-2.5 bg-[#1a3929] text-white font-sans text-[11px] font-bold uppercase tracking-wider group cursor-pointer"
               >
-                <span className="relative z-10 group-hover:text-[#1a3929] transition-colors duration-300">
+                <span className="relative z-10 group-hover:text-[#1a3929] transition-colors duration-150 ease-standard">
                   Acknowledge
                 </span>
-                <span className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[#c4a25a] translate-y-full group-hover:translate-y-0 transition-transform duration-150 ease-standard" />
               </button>
             </div>
           </div>

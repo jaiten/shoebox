@@ -5,6 +5,8 @@
 
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import SectionLabel from './SectionLabel';
+import { EASE } from '../motion';
 
 interface BentoFocusProps {
   onSelectOpportunityType: (type: string) => void;
@@ -58,31 +60,28 @@ export default function BentoFocus({ onSelectOpportunityType }: BentoFocusProps)
     <section className="focus-section bg-[#0e2116] py-20 md:py-28 border-b border-[#c4a25a]/15" id="focus">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-3 mb-10"
+          transition={{ duration: 0.4, ease: EASE }}
+          className="mb-10"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#c4a25a] flex-shrink-0" />
-          <span className="font-sans text-xs font-bold uppercase tracking-[0.3em] text-[#c4a25a]">
-            What We Do
-          </span>
+          <SectionLabel tone="dark">What We Do</SectionLabel>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
           {MANDATES.map((mandate, index) => (
             <motion.div
               key={mandate.tag}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.05, ease: EASE }}
               className={`mandate-card group p-7 sm:p-10 flex flex-col gap-5 border border-white/10 rounded-2xl ${
                 mandate.wide ? 'md:col-span-2' : ''
               }`}
             >
-              <span className="font-sans text-[10px] font-semibold tracking-[0.2em] text-[#d8bf88] uppercase">
+              <span className="field-label text-[#d8bf88]">
                 <span className="text-white/50 mr-4">0{index + 1}</span>
                 {mandate.tag}
               </span>
@@ -97,9 +96,13 @@ export default function BentoFocus({ onSelectOpportunityType }: BentoFocusProps)
 
               <button
                 onClick={() => onSelectOpportunityType(mandate.type)}
-                className="mt-2 self-start flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-widest text-[#c4a25a] hover:gap-4 transition-all duration-300 cursor-pointer group-hover:text-[#d4b472]"
+                className="mt-2 self-start flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#c4a25a] transition-colors duration-150 ease-standard cursor-pointer group-hover:text-[#d4b472]"
               >
-                {mandate.cta} <ArrowRight className="w-3.5 h-3.5" />
+                {mandate.cta}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 transition-transform duration-150 ease-standard group-hover:translate-x-1"
+                />
               </button>
             </motion.div>
           ))}
