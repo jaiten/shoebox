@@ -64,7 +64,7 @@ export default function Header({ onPartnerClick, onNavigate, activeSectionId }: 
             onClick={(e) => { e.preventDefault(); handleNavClick('/'); }}
             aria-label="Shoebox Investments — home"
           >
-            <Logo className="block w-full h-auto" />
+            <Logo decorative className="block w-full h-auto" />
           </a>
 
           <div className="hidden lg:flex items-center gap-5 xl:gap-8">

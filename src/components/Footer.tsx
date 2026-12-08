@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { Shield, ChevronUp, Info } from "lucide-react";
+import Logo from "./Logo";
 
 interface FooterProps {
   onContactClick: () => void;
@@ -51,9 +52,10 @@ export default function Footer({ onContactClick, onNavigate }: FooterProps) {
         <div className="max-w-md">
           <button
             onClick={handleScrollToTop}
-            className="font-sans text-lg sm:text-xl md:text-2xl font-bold tracking-[0.1em] text-[#c4a25a] uppercase block mb-4 md:mb-6 text-left cursor-pointer hover:text-[#d4b472] transition-colors duration-150 ease-standard"
+            aria-label="Shoebox Investments — back to top"
+            className="block w-56 sm:w-64 md:w-72 max-w-full mb-5 md:mb-7 text-left cursor-pointer transition-opacity duration-150 ease-standard hover:opacity-80"
           >
-            SHOEBOX INVESTMENTS
+            <Logo decorative tone="dark" className="block w-full h-auto" />
           </button>
           <p className="font-serif text-sm md:text-base text-[#8fbc9e] leading-relaxed">
             Headquartered in Vancouver, we acquire MSPs and MSSPs, invest at the

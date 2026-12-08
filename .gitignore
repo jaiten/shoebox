@@ -42,3 +42,4 @@ $RECYCLE.BIN/
 
 # AI Studio internal files are excluded from the repo
 assets/.aistudio/
+design/logo/.fonts/
