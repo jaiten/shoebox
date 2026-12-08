@@ -25,12 +25,25 @@ export interface EthosItem {
   description: string;
 }
 
+export type OpportunityType =
+  | 'Business Financing'
+  | 'Private Lending'
+  | 'Real Estate'
+  | 'MSP/Technology'
+  | 'Other Investment'
+  | 'Advisory/Consulting';
+
 export interface InquiryInput {
   name: string;
   company: string;
   email: string;
-  opportunityType: 'Business Financing' | 'Private Lending' | 'Real Estate' | 'MSP/Technology' | 'Other Investment';
+  opportunityType: OpportunityType;
   message: string;
+  /**
+   * Optional structured rows (label → value) appended to the notification
+   * email. Used by the private lending application for the deal specifics.
+   */
+  details?: Record<string, string>;
 }
 
 export interface InquiryResponse {

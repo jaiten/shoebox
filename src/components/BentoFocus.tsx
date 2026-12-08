@@ -17,6 +17,7 @@ const MANDATES = [
     body: 'Actively acquiring and scaling MSPs and MSSPs in Vancouver, Toronto, Miami, New York, and Los Angeles. We seek providers with $500K to $1.5M in annual recurring revenue, supporting growth in cybersecurity, AI, and IT support services.',
     cta: 'Sell Your MSP',
     type: 'MSP/Technology',
+    wide: false,
   },
   {
     tag: 'Real Estate Development',
@@ -24,20 +25,31 @@ const MANDATES = [
     body: 'Investing at the ground level in land assemblies, townhouses, high-rise residential developments, and subdivisions. We partner with developers through strategic joint ventures in growing North American markets.',
     cta: 'Explore Partnership',
     type: 'Real Estate',
+    wide: false,
   },
   {
     tag: 'Private Lending',
-    headline: 'From 12% Per Annum',
-    body: 'Short-term bridge financing and secured first and second mortgage loans for institutional and individual property developers. Financing for real estate projects in the Lower Mainland and GTA.',
+    headline: '10–15% Per Annum',
+    body: 'Short-term bridge financing and secured first and second mortgage loans for institutional and individual property developers, on terms from 1 to 12 months. Rates typically 10% to 15% per annum plus fees, for projects in the Lower Mainland, Greater Victoria, and the GTA.',
     cta: 'Apply for Financing',
     type: 'Private Lending',
+    wide: false,
   },
   {
-    tag: 'Venture Capital',
+    tag: 'AI & Venture Capital',
     headline: 'Early-Stage Technology',
-    body: 'Minority and majority investments in early-stage enterprise software, AI platforms, and logistics automation businesses with high barriers to entry and the potential to transform how companies operate and scale.',
+    body: 'Minority and majority investments in early-stage enterprise software, applied AI platforms, and logistics automation businesses with high barriers to entry and the potential to transform how companies operate and scale.',
     cta: 'Discuss Your Venture',
     type: 'Other Investment',
+    wide: false,
+  },
+  {
+    tag: 'Advisory & Mentoring',
+    headline: 'Strategy, Growth, Planning',
+    body: 'Mentoring and consulting for business owners and startup founders — where to focus, how to grow profitably, and how to plan the next stage. Delivered as focused strategy sessions, ongoing mentoring, or an advisory seat alongside your leadership team.',
+    cta: 'Book a Conversation',
+    type: 'Advisory/Consulting',
+    wide: true,
   },
 ];
 
@@ -54,7 +66,7 @@ export default function BentoFocus({ onSelectOpportunityType }: BentoFocusProps)
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#c4a25a] flex-shrink-0" />
           <span className="font-sans text-xs font-bold uppercase tracking-[0.3em] text-[#c4a25a]">
-            Four Investment Verticals
+            What We Do
           </span>
         </motion.div>
 
@@ -66,7 +78,9 @@ export default function BentoFocus({ onSelectOpportunityType }: BentoFocusProps)
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="mandate-card group p-7 sm:p-10 flex flex-col gap-5 border border-white/10 rounded-2xl"
+              className={`mandate-card group p-7 sm:p-10 flex flex-col gap-5 border border-white/10 rounded-2xl ${
+                mandate.wide ? 'md:col-span-2' : ''
+              }`}
             >
               <span className="font-sans text-[10px] font-semibold tracking-[0.2em] text-[#d8bf88] uppercase">
                 <span className="text-white/50 mr-4">0{index + 1}</span>

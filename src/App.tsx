@@ -3,70 +3,103 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import BentoFocus from './components/BentoFocus';
 import Portfolio from './components/Portfolio';
+import PrivateLending from './components/PrivateLending';
+import LendingApplication, { type LendingRequestType } from './components/LendingApplication';
+import Advisory from './components/Advisory';
 import Ethos from './components/Ethos';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
+import useSectionRouting from './useSectionRouting';
 
 export default function App() {
-  // Global hook targeting opportunity selector sync
+  // Real URLs (/projects, /private-lending, …) over a single scrolling page.
+  const { activeSectionId, navigate, navigateToSection } = useSectionRouting();
+
+  // Preselects the matching option when a visitor arrives from a sector CTA.
   const [selectedOpportunityType, setSelectedOpportunityType] = useState<string | null>(null);
+  const [lendingRequestType, setLendingRequestType] = useState<LendingRequestType | null>(null);
 
-  const handleScrollToContact = (sectorType?: string) => {
-    if (sectorType) {
-      setSelectedOpportunityType(sectorType);
-    }
+  const goToContact = useCallback(
+    (opportunityType?: string) => {
+      if (opportunityType) setSelectedOpportunityType(opportunityType);
+      navigateToSection('contact');
+    },
+    [navigateToSection],
+  );
 
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      const topOffset = 96; // Offset for headerNav
-      const elementPosition = contactSection.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - topOffset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
-  };
+  const goToLendingApplication = useCallback(
+    (requestType: LendingRequestType) => {
+      setLendingRequestType(requestType);
+      navigateToSection('apply');
+    },
+    [navigateToSection],
+  );
+
+  /**
+   * Private lending CTAs go to the application form; every other sector CTA
+   * goes to the general contact form with its type preselected.
+   */
+  const handleSectorCta = useCallback(
+    (opportunityType: string) => {
+      if (opportunityType === 'Private Lending') {
+        goToLendingApplication('borrow');
+        return;
+      }
+      goToContact(opportunityType);
+    },
+    [goToContact, goToLendingApplication],
+  );
 
   return (
     <div className="min-h-screen bg-[#f9f9f9] text-[#1b1b1b] font-sans antialiased overflow-x-hidden selection:bg-black selection:text-white">
-      {/* Top Fixed Header Nav Bar */}
-      <Header onPartnerClick={() => handleScrollToContact()} />
+      <Header
+        activeSectionId={activeSectionId}
+        onNavigate={navigate}
+        onPartnerClick={() => goToContact()}
+      />
 
       <main>
-        {/* Parallax Hero Board */}
         <Hero
-          onContactClick={(type) => handleScrollToContact(type)}
+          onContactClick={(type) => (type ? handleSectorCta(type) : goToContact())}
+          onViewProjects={() => navigate('/projects')}
         />
 
-        {/* Service Cards — what we do, front and centre */}
-        <BentoFocus onSelectOpportunityType={(type) => handleScrollToContact(type)} />
+        {/* The four verticals — what we do, front and centre */}
+        <BentoFocus onSelectOpportunityType={handleSectorCta} />
 
-        {/* Foundation Desk Overview */}
         <About />
 
-        {/* Real Asset Highlights Section with Detail Modals */}
-        <Portfolio onPartnerClick={() => handleScrollToContact('Real Estate')} />
+        {/* Real estate projects, then MSP / AI / startup investments */}
+        <Portfolio
+          onPartnerClick={() => goToContact('Real Estate')}
+          onSelectOpportunityType={handleSectorCta}
+        />
 
-        {/* Core Principles contrasting workspace */}
+        {/* Private lending: indicative terms, then the application */}
+        <PrivateLending onApply={goToLendingApplication} />
+        <LendingApplication
+          requestType={lendingRequestType}
+          onClearRequestType={() => setLendingRequestType(null)}
+        />
+
+        {/* Mentoring & consulting for businesses and startups */}
+        <Advisory onEnquire={() => goToContact('Advisory/Consulting')} />
+
         <Ethos />
 
-        {/* Interactive Opportunity Submission Sheet */}
-        <ContactForm 
-          selectedType={selectedOpportunityType} 
-          onClearType={() => setSelectedOpportunityType(null)} 
+        <ContactForm
+          selectedType={selectedOpportunityType}
+          onClearType={() => setSelectedOpportunityType(null)}
         />
       </main>
 
-      {/* Structured Legal Foot Segment */}
-      <Footer onContactClick={() => handleScrollToContact()} />
+      <Footer onContactClick={() => goToContact()} onNavigate={navigate} />
     </div>
   );
 }

@@ -5,13 +5,70 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, MapPin, Layers, Check, Clock } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  Cpu,
+  Layers,
+  MapPin,
+  Rocket,
+  Server,
+  X,
+} from "lucide-react";
 import { PROJECTS_DATA } from "../data";
 import { Project } from "../types";
 
 interface PortfolioProps {
   onPartnerClick: () => void;
+  /** Opens the contact form with a given opportunity type preselected. */
+  onSelectOpportunityType: (type: string) => void;
 }
+
+const otherInvestments = [
+  {
+    icon: Server,
+    label: "MSP & MSSP",
+    title: "Managed service providers",
+    body:
+      "We acquire and scale managed service and managed security providers with $500K to $1.5M in annual recurring revenue, in Vancouver, Toronto, Miami, New York, and Los Angeles. Once a provider is in the group we invest in its cybersecurity, AI, and IT support capability rather than stripping it back.",
+    points: [
+      "Majority acquisitions and owner buy-outs",
+      "Succession and exit for founder-operators",
+      "Add-on acquisitions into existing platforms",
+    ],
+    type: "MSP/Technology",
+    cta: "Sell Your MSP",
+  },
+  {
+    icon: Cpu,
+    label: "AI Technologies",
+    title: "Applied artificial intelligence",
+    body:
+      "We back companies putting AI to work inside real operations — automation of document and data workflows, security tooling, and decision support for industries that still run on manual process. We are drawn to defensible products with paying customers over research-stage ideas.",
+    points: [
+      "Workflow and process automation",
+      "AI applied to security and IT operations",
+      "Vertical AI with proprietary data",
+    ],
+    type: "Other Investment",
+    cta: "Discuss Your Venture",
+  },
+  {
+    icon: Rocket,
+    label: "Startups",
+    title: "Early-stage ventures",
+    body:
+      "Minority and majority investments in early-stage enterprise software, AI platforms, and logistics automation businesses with high barriers to entry. We take an active role — capital alongside hands-on help with strategy, growth, and the next raise.",
+    points: [
+      "Pre-seed through to Series A",
+      "Enterprise software and logistics automation",
+      "Active involvement, not passive cheques",
+    ],
+    type: "Other Investment",
+    cta: "Pitch Us",
+  },
+];
 
 const partnerInterests = [
   "Residential developments",
@@ -24,7 +81,10 @@ const partnerInterests = [
   "Investment and development opportunities in Florida and the Miami area",
 ];
 
-export default function Portfolio({ onPartnerClick }: PortfolioProps) {
+export default function Portfolio({
+  onPartnerClick,
+  onSelectOpportunityType,
+}: PortfolioProps) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
@@ -124,19 +184,100 @@ export default function Portfolio({ onPartnerClick }: PortfolioProps) {
           </AnimatePresence>
         </motion.div>
 
+        {/* Beyond real estate: operating companies, AI, and venture positions */}
+        <div className="mt-20 md:mt-28" id="investments">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl border-b border-[#1a3929]/12 pb-8 mb-12"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-[1.5px] bg-[#c4a25a]" />
+              <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]">
+                Beyond Real Estate
+              </span>
+            </div>
+            <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-[#1a3929] mb-4">
+              Operating Companies, AI, and Early-Stage Ventures.
+            </h3>
+            <p className="font-serif text-sm md:text-base text-neutral-600 leading-relaxed">
+              Real assets are only part of what we do. We also buy and build managed service
+              providers, invest in applied AI, and back startups at the stage where capital and
+              hands-on help matter most.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {otherInvestments.map((item, index) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.7,
+                  delay: index * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group flex flex-col rounded-2xl border border-[#1a3929]/10 bg-white p-7 md:p-8 shadow-sm transition-all duration-500 hover:border-[#c4a25a]/45 hover:shadow-[0_18px_48px_-24px_rgba(26,57,41,0.25)]"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1a3929] text-[#c4a25a] transition-colors duration-500 group-hover:bg-[#c4a25a] group-hover:text-[#1a3929]">
+                    <item.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#1a3929]/70">
+                    {item.label}
+                  </span>
+                </div>
+
+                <h4 className="font-serif text-xl md:text-2xl font-normal tracking-tight text-[#1a3929] mb-4">
+                  {item.title}
+                </h4>
+                <p className="font-sans text-sm leading-[1.8] text-neutral-600 flex-1">
+                  {item.body}
+                </p>
+
+                <ul className="mt-6 space-y-2.5 border-t border-[#1a3929]/10 pt-5">
+                  {item.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#c4a25a]"
+                        aria-hidden="true"
+                      />
+                      <span className="font-sans text-[13px] leading-[1.6] text-[#1a3929]/80">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  onClick={() => onSelectOpportunityType(item.type)}
+                  className="mt-7 self-start flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-widest text-[#1a3929] transition-all duration-300 hover:gap-4 hover:text-[#c4a25a] cursor-pointer"
+                >
+                  {item.cta}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 md:mt-12 border border-dashed border-[#1a3929]/20 p-6 sm:p-8 flex items-center gap-4"
+          className="mt-10 md:mt-12 rounded-2xl border border-dashed border-[#1a3929]/20 p-6 sm:p-8 flex items-center gap-4"
         >
           <div className="p-3 bg-[#f2f0e9] text-[#1a3929] rounded-full flex-shrink-0">
             <Clock className="w-5 h-5" />
           </div>
           <div>
             <span className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-[#1a3929]/75 block mb-1">
-              More Projects
+              More Projects &amp; Investments
             </span>
             <p className="font-sans text-lg sm:text-xl font-semibold text-[#1a3929]">
               Coming Soon

@@ -100,7 +100,7 @@ export default function ContactForm({ selectedType, onClearType }: ContactFormPr
                 Let&apos;s Start a Conversation.
               </h2>
               <p className="font-serif text-neutral-700 text-sm md:text-base leading-relaxed mb-10 md:mb-12">
-                Looking to sell your MSP or MSSP, bring on a development partner, arrange short-term real estate financing, or raise capital for a technology venture? Tell us about your opportunity.
+                Looking to sell your MSP or MSSP, bring on a development partner, arrange short-term real estate financing, raise capital for an AI or technology venture, or get an experienced operator alongside you? Tell us about your opportunity.
               </p>
             </div>
 

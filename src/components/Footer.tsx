@@ -8,23 +8,14 @@ import { Shield, ChevronUp, Info } from "lucide-react";
 
 interface FooterProps {
   onContactClick: () => void;
+  /** Pushes a route path and scrolls to its section. */
+  onNavigate: (path: string) => void;
 }
 
-export default function Footer({ onContactClick }: FooterProps) {
+export default function Footer({ onContactClick, onNavigate }: FooterProps) {
   const [activeDisclaimer, setActiveDisclaimer] = useState<string | null>(null);
 
-  const handleScrollToTop = () =>
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const handleNavClick = (selector: string) => {
-    const element = document.querySelector(selector);
-    if (element) {
-      const topOffset = 96;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - topOffset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
-  };
+  const handleScrollToTop = () => onNavigate("/");
 
   const legalDisclosures = {
     privacy: {
@@ -35,12 +26,12 @@ export default function Footer({ onContactClick }: FooterProps) {
     terms: {
       title: "Terms of Engagement",
       content:
-        "By using this website or submitting an inquiry, you acknowledge that Shoebox Investments pursues MSP and MSSP acquisitions, real estate development partnerships, private lending, and venture capital investments. Nothing on this website constitutes an offer to sell securities. Specific partnership and financing terms are agreed upon directly with our team.",
+        "By using this website or submitting an inquiry, you acknowledge that Shoebox Investments pursues MSP and MSSP acquisitions, real estate development partnerships, private lending, and venture capital investments, and provides advisory and mentoring services. Nothing on this website constitutes an offer to sell securities, an offer or commitment to lend, or financial, legal, or tax advice. Rates, fees, and terms shown are indicative only; specific partnership, financing, and advisory terms are agreed upon directly with our team in writing.",
     },
     disclaimer: {
       title: "Risk Disclosures",
       content:
-        "Private lending, mortgage financing, real estate, and business investments all involve risk. Past project performance is not a guarantee of future results. This website is informational only and does not constitute an offer to sell securities.",
+        "Private lending, mortgage financing, real estate, and business investments all involve risk, including loss of capital. Past project performance is not a guarantee of future results. Any rates, fees, and terms shown on this website are indicative only and every file is underwritten and quoted individually. This website is informational only and does not constitute an offer to sell securities or an offer or commitment to lend.",
     },
     login: {
       title: "Partner Portal Access",
@@ -75,35 +66,60 @@ export default function Footer({ onContactClick }: FooterProps) {
           <p className="font-serif text-sm md:text-base text-[#8fbc9e] leading-relaxed">
             Headquartered in Vancouver, we acquire MSPs and MSSPs, invest at the
             ground level in real estate development, provide short-term private
-            lending, and back early-stage technology ventures across North America.
+            lending, back AI and early-stage technology ventures, and mentor the
+            founders and owners we work with across North America.
           </p>
 
           <div className="mt-8 w-12 h-[1.5px] bg-gradient-to-r from-[#c4a25a] to-transparent" />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 font-sans w-full md:w-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8 font-sans w-full md:w-auto">
           <div className="flex flex-col gap-4">
             <span className="text-xs font-bold uppercase tracking-widest text-white">
               Company
             </span>
-            <button
-              onClick={() => handleNavClick("#about")}
-              className={linkClass}
-            >
-              Why Shoebox?
-            </button>
-            <button
-              onClick={() => handleNavClick("#focus")}
-              className={linkClass}
-            >
-              What We Do
-            </button>
-            <button
-              onClick={() => handleNavClick("#philosophy")}
-              className={linkClass}
-            >
-              How We Work
-            </button>
+            {[
+              ["/about", "Why Shoebox?"],
+              ["/focus", "What We Do"],
+              ["/philosophy", "How We Work"],
+            ].map(([path, label]) => (
+              <a
+                key={path}
+                href={path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(path);
+                }}
+                className={linkClass}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-white">
+              What We Offer
+            </span>
+            {[
+              ["/projects", "Projects"],
+              ["/investments", "MSP, AI & Startups"],
+              ["/private-lending", "Private Lending"],
+              ["/apply", "Lending Application"],
+              ["/advisory", "Advisory & Mentoring"],
+            ].map(([path, label]) => (
+              <a
+                key={path}
+                href={path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(path);
+                }}
+                className={linkClass}
+              >
+                {label}
+              </a>
+            ))}
           </div>
 
           <div className="flex flex-col gap-4">

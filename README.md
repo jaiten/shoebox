@@ -2,7 +2,9 @@
 
 **Strategic Private Equity & Real Assets**
 
-A premium private equity and asset management website for Shoebox Investments Inc. — a firm specialising in real estate partnerships, private lending, MSP/technology roll-ups, and venture capital across Canada and the United States.
+A premium private equity and asset management website for Shoebox Investments Inc. — a firm specialising in real estate partnerships, private lending, MSP/technology roll-ups, AI and venture capital, and advisory work across Canada and the United States.
+
+It is a single scrolling page that behaves like a multi-page site: every section has its own URL.
 
 ---
 
@@ -96,18 +98,57 @@ shoebox-investments/
 │   ├── index.css           # Tailwind v4 + custom theme
 │   ├── types.ts            # TypeScript interfaces
 │   ├── data.ts             # Static content data
+│   ├── routes.ts           # Route table: path ↔ section, per-page title/meta
+│   ├── useSectionRouting.ts# History API wiring + scroll-spy
 │   ├── assets/             # SVG logo + images
 │   └── components/
 │       ├── Header.tsx      # Fixed nav with scroll progress
 │       ├── Hero.tsx        # Full-screen hero + stats strip
 │       ├── About.tsx       # Foundation overview
 │       ├── BentoFocus.tsx  # Strategic focus grid
-│       ├── Portfolio.tsx   # Project highlights + modals
+│       ├── Portfolio.tsx   # Projects + MSP/AI/startup investments
+│       ├── PrivateLending.tsx     # Lending terms & the two entry paths
+│       ├── LendingApplication.tsx # Short-term lending application form
+│       ├── Advisory.tsx    # Mentoring & consulting
 │       ├── Ethos.tsx       # Core principles
 │       ├── ContactForm.tsx # Partnership inquiry form
 │       └── Footer.tsx      # Footer + legal disclosures
+├── public/
+│   ├── sitemap.xml         # Generated from routes.ts
+│   └── robots.txt
+├── vercel.json             # SPA rewrites so /projects etc. load directly
 └── dist/                   # Built output (git-ignored)
 ```
+
+---
+
+## Routing
+
+The site is one scrolling document, but each section has a real, shareable URL.
+Loading `/private-lending` directly scrolls straight to that section; scrolling
+rewrites the address bar; Back and Forward work; and `document.title`, the meta
+description, and the canonical link follow the active section.
+
+| Path               | Section                                      |
+|--------------------|----------------------------------------------|
+| `/`                | Hero                                         |
+| `/focus`           | What we do — the four verticals plus advisory |
+| `/about`           | Why Shoebox                                  |
+| `/projects`        | Current real estate projects                 |
+| `/investments`     | MSP & MSSP, AI technologies, startups        |
+| `/private-lending` | Lending terms and entry paths                |
+| `/apply`           | Short-term lending application               |
+| `/advisory`        | Advisory & mentoring                         |
+| `/philosophy`      | Investment philosophy                        |
+| `/contact`         | General inquiry form                         |
+
+Routes live in [`src/routes.ts`](src/routes.ts) — add an entry there (in the same
+order the sections appear in `App.tsx`) and the nav, scroll-spy, sitemap, and
+per-route metadata all follow. Unknown paths fall back to `/`.
+
+Deep links need the server to serve `index.html` for non-asset paths.
+[`vercel.json`](vercel.json) handles production; `server.ts` already does the
+same locally.
 
 ---
 
@@ -125,9 +166,19 @@ Submit a partnership inquiry.
   "company": "Acme Capital",
   "email": "jane@acme.com",
   "opportunityType": "Real Estate",
-  "message": "Interested in a JV on a Vancouver land assembly…"
+  "message": "Interested in a JV on a Vancouver land assembly…",
+  "details": {
+    "Loan amount requested": "CAD $750,000",
+    "Security offered": "Second mortgage"
+  }
 }
 ```
+
+`opportunityType` must be one of `Business Financing`, `Private Lending`,
+`Real Estate`, `MSP/Technology`, `Other Investment`, or `Advisory/Consulting`.
+
+`details` is optional (used by the lending application) — up to 24 label/value
+rows, appended to the notification email.
 
 **Response:**
 

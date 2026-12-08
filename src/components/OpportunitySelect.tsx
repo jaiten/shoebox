@@ -9,6 +9,7 @@ const options: { value: OpportunityType; label: string }[] = [
   { value: 'Real Estate', label: 'Real Estate Development Partnership' },
   { value: 'Private Lending', label: 'Short-Term Real Estate Financing' },
   { value: 'Other Investment', label: 'Venture Capital / Investment Partnership' },
+  { value: 'Advisory/Consulting', label: 'Mentoring / Consulting for My Business' },
 ];
 
 interface OpportunitySelectProps {

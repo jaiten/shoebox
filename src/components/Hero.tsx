@@ -8,21 +8,16 @@ import { HERO_IMAGE } from '../data';
 
 interface HeroProps {
   onContactClick: (type?: string) => void;
+  /** Navigates to the /projects route. */
+  onViewProjects: () => void;
 }
 
-export default function Hero({ onContactClick }: HeroProps) {
-  const handleViewProjects = () => {
-    const element = document.querySelector('#projects');
-    if (element) {
-      const topOffset = 96;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - topOffset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  };
-
+export default function Hero({ onContactClick, onViewProjects }: HeroProps) {
   return (
-    <section className="hero-section relative min-h-[90svh] md:min-h-screen flex flex-col pt-20 md:pt-24 overflow-hidden bg-[#0e2116]">
+    <section
+      id="top"
+      className="hero-section relative min-h-[90svh] md:min-h-screen flex flex-col pt-20 md:pt-24 overflow-hidden bg-[#0e2116]"
+    >
       <div className="absolute inset-0 z-0">
         <img
           src={HERO_IMAGE}
@@ -72,7 +67,7 @@ export default function Hero({ onContactClick }: HeroProps) {
             transition={{ duration: 0.9, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className="font-sans text-base md:text-lg text-white/90 mb-6 max-w-xl leading-[1.75]"
           >
-            Based in Vancouver, Shoebox Investments acquires MSPs and MSSPs, invests at the ground level in real estate development, and provides short-term real estate financing starting at 12% per annum.
+            Based in Vancouver, Shoebox Investments acquires MSPs and MSSPs, invests at the ground level in real estate development, and provides short-term real estate financing at rates typically between 10% and 15% per annum plus fees.
           </motion.p>
 
           <motion.p
@@ -81,7 +76,7 @@ export default function Hero({ onContactClick }: HeroProps) {
             transition={{ duration: 0.9, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="font-sans text-[11px] sm:text-xs tracking-[0.06em] text-white/75 mb-9 md:mb-11 max-w-xl leading-[2]"
           >
-            MSP &amp; MSSP Acquisitions <span className="text-[#c4a25a]/60">&bull;</span> Real Estate Development <span className="text-[#c4a25a]/60">&bull;</span> Private Lending <span className="text-[#c4a25a]/60">&bull;</span> Venture Capital
+            MSP &amp; MSSP Acquisitions <span className="text-[#c4a25a]/60">&bull;</span> Real Estate Development <span className="text-[#c4a25a]/60">&bull;</span> Private Lending <span className="text-[#c4a25a]/60">&bull;</span> AI &amp; Venture Capital <span className="text-[#c4a25a]/60">&bull;</span> Advisory
           </motion.p>
 
           <motion.div
@@ -98,7 +93,7 @@ export default function Hero({ onContactClick }: HeroProps) {
               <span className="absolute inset-0 bg-[#1a3929] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             </button>
             <button
-              onClick={handleViewProjects}
+              onClick={onViewProjects}
               className="rounded-full w-full sm:w-auto px-6 sm:px-10 py-4 sm:py-5 border border-[#c4a25a]/40 text-white font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-widest text-center backdrop-blur-sm transition-all duration-300 hover:border-[#c4a25a] hover:bg-[#c4a25a]/10 hover:text-[#d4b472] active:scale-95 cursor-pointer"
             >
               View All Assets

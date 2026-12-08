@@ -23,7 +23,13 @@ const OPPORTUNITY_TYPES = new Set([
   'Real Estate',
   'MSP/Technology',
   'Other Investment',
+  'Advisory/Consulting',
 ]);
+
+/** Caps on the optional `details` map sent by the private lending application. */
+const MAX_DETAIL_ROWS = 24;
+const MAX_DETAIL_LABEL = 80;
+const MAX_DETAIL_VALUE = 600;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,6 +46,22 @@ function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Normalises the optional `details` map into ordered label/value rows, dropping
+ * anything empty or malformed. Values are escaped at render time.
+ */
+function cleanDetails(raw: unknown): [string, string][] {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return [];
+  const rows: [string, string][] = [];
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (rows.length >= MAX_DETAIL_ROWS) break;
+    const label = clean(key, MAX_DETAIL_LABEL);
+    const text = clean(value, MAX_DETAIL_VALUE);
+    if (label && text) rows.push([label, text]);
+  }
+  return rows;
+}
+
 export async function processInquiry(raw: unknown): Promise<InquiryResult> {
   const input = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const name = clean(input.name, 200);
@@ -47,6 +69,7 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
   const email = clean(input.email, 320);
   const opportunityType = clean(input.opportunityType, 100);
   const message = clean(input.message, 10000);
+  const details = cleanDetails(input.details);
 
   if (!name || !email || !opportunityType || !message) {
     return {
@@ -70,6 +93,7 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
     email,
     opportunityType,
     messageLength: message.length,
+    detailRows: details.length,
   });
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -82,6 +106,7 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
       ['Company', company || '—'],
       ['Email', email],
       ['Opportunity', opportunityType],
+      ...details,
     ];
     const html =
       `<h2>New inquiry: ${escapeHtml(opportunityType)}</h2>` +
