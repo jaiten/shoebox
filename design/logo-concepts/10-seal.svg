@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120">
+  <g transform="translate(14 24)">
+  <circle cx="36" cy="36" r="34.5" fill="none" stroke="#1a3929" stroke-width="2.5"/>
+  <circle cx="36" cy="36" r="28" fill="none" stroke="#c4a25a" stroke-width="1"/>
+  <rect x="24" y="24" width="11" height="11" rx="1" fill="#1a3929"/>
+  <rect x="37" y="24" width="11" height="11" rx="1" fill="#c4a25a"/>
+  <rect x="24" y="37" width="11" height="11" rx="1" fill="#c4a25a"/>
+  <rect x="37" y="37" width="11" height="11" rx="1" fill="#1a3929"/></g>
+  <rect x="126" y="24" width="1" height="72" fill="#c4a25a" opacity="0.6"/>
+  
+    <text x="148" y="64" fill="#1a3929" font-family="'Source Serif 4', Georgia, serif" font-size="40" font-weight="600" letter-spacing="2.5">SHOEBOX</text>
+    <text x="148" y="86" fill="#c4a25a" font-family="'Hanken Grotesk', -apple-system, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="8.4">INVESTMENTS INC</text></svg>
