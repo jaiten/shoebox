@@ -7,10 +7,12 @@
  * Runs as a Vercel serverless function in production, and is reused by the
  * local Express server (server.ts) so both paths behave identically.
  *
- * Delivery: when RESEND_API_KEY and INQUIRY_TO_EMAIL are set, each inquiry is
- * emailed via Resend (https://resend.com). Without them the inquiry is only
- * logged, so set both in the Vercel project's environment variables.
+ * Delivery: configure RESEND_API_KEY and INQUIRY_TO_EMAIL in Vercel.
+ * Missing delivery configuration is an error, not a successful inquiry.
  */
+
+import { checkBotId } from 'botid/server';
+import type { IncomingHttpHeaders } from 'node:http';
 
 export interface InquiryResult {
   status: number;
@@ -87,15 +89,6 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
     return { status: 400, body: { success: false, message: 'Please choose a valid opportunity type.' } };
   }
 
-  console.info('Inquiry received', {
-    name,
-    company: company || null,
-    email,
-    opportunityType,
-    messageLength: message.length,
-    detailRows: details.length,
-  });
-
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.INQUIRY_TO_EMAIL;
   const from = process.env.INQUIRY_FROM_EMAIL || 'Shoebox Inquiries <onboarding@resend.dev>';
@@ -111,7 +104,7 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
     const html =
       `<h2>New inquiry: ${escapeHtml(opportunityType)}</h2>` +
       `<table cellpadding="6">${rows
-        .map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${escapeHtml(v)}</td></tr>`)
+        .map(([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`)
         .join('')}</table>` +
       `<p style="white-space:pre-wrap">${escapeHtml(message)}</p>`;
     const text =
@@ -131,21 +124,27 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
         }),
       });
       if (!resp.ok) {
-        console.error('Inquiry email failed', resp.status, await resp.text());
+        console.error('Inquiry email failed', { status: resp.status });
         return {
           status: 502,
           body: { success: false, message: 'We could not deliver your inquiry. Please try again shortly.' },
         };
       }
-    } catch (err) {
-      console.error('Inquiry email error', err);
+      const sent = await resp.json().catch(() => null) as { id?: string } | null;
+      console.info('Inquiry email accepted', { providerId: sent?.id || null });
+    } catch {
+      console.error('Inquiry email error');
       return {
         status: 502,
         body: { success: false, message: 'We could not deliver your inquiry. Please try again shortly.' },
       };
     }
   } else {
-    console.warn('RESEND_API_KEY / INQUIRY_TO_EMAIL not set: inquiry was logged but not emailed.');
+    console.error('Inquiry delivery is not configured');
+    return {
+      status: 503,
+      body: { success: false, message: 'The inquiry service is temporarily unavailable. Please try again shortly.' },
+    };
   }
 
   return {
@@ -157,20 +156,46 @@ export async function processInquiry(raw: unknown): Promise<InquiryResult> {
   };
 }
 
-// Vercel Node.js function handler
-export default async function handler(req: any, res: any) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ success: false, message: 'Method not allowed.' });
-  }
-  let body = req.body;
-  if (typeof body === 'string') {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      body = {};
+// Vercel Node.js function handler. The dependency is injected only by tests;
+// no request field or header can opt out of verification.
+type BotVerifier = (headers: IncomingHttpHeaders) => Promise<{ isBot: boolean; isHuman: boolean }>;
+const verifyWithBotId: BotVerifier = (headers) => checkBotId({
+  developmentOptions: { isDevelopment: process.env.VERCEL !== '1' && process.env.NODE_ENV !== 'production' },
+  advancedOptions: { headers, checkLevel: 'basic' },
+});
+
+export function createInquiryHandler(verify: BotVerifier = verifyWithBotId) {
+  return async function handler(req: any, res: any) {
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      return res.status(405).json({ success: false, message: 'Method not allowed.' });
     }
-  }
-  const result = await processInquiry(body);
-  return res.status(result.status).json(result.body);
+    res.setHeader('Cache-Control', 'no-store');
+
+    // Fail closed if the verification service is unavailable. A failed attempt
+    // must never reach Resend, and the visitor can retry without losing their form.
+    try {
+      const verdict = await verify(req.headers);
+      if (verdict.isBot !== false || verdict.isHuman !== true) {
+        console.warn('Inquiry bot verification rejected');
+        return res.status(403).json({ success: false, message: 'We could not verify your submission. Please try again in your browser.' });
+      }
+    } catch {
+      console.error('Inquiry bot verification unavailable');
+      return res.status(503).json({ success: false, message: 'Verification is temporarily unavailable. Please try again shortly.' });
+    }
+
+    let body = req.body;
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        body = {};
+      }
+    }
+    const result = await processInquiry(body);
+    return res.status(result.status).json(result.body);
+  };
 }
+
+export default createInquiryHandler();

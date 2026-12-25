@@ -156,7 +156,7 @@ export default function LendingApplication({
       if (!result) {
         throw new Error('The application service is currently offline. Please retry momentarily.');
       }
-      if (!result.success) {
+      if (!response.ok || !result.success) {
         throw new Error(result.message || 'Your application could not be submitted.');
       }
       trackEvent('generate_lead', {

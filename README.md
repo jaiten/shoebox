@@ -156,7 +156,23 @@ same locally.
 
 ### `POST /api/inquiry`
 
-Submit a partnership inquiry.
+Submit a partnership inquiry. Both `/contact` and `/apply` protect this request with
+[Vercel BotID](https://vercel.com/docs/botid/get-started) in Basic mode (free).
+The browser initializes the challenge before either form submits, and the API
+verifies the result before sending mail. No additional CAPTCHA keys are needed.
+Keep Vercel OIDC enabled; production delivery is intentionally fail-closed if
+verification is unavailable. Non-Vercel production hosting would require a
+supported verifier; local development uses the SDK's development behavior.
+
+Before merging this change: deploy an isolated Vercel preview with a **test**
+recipient (never the production lead inbox); submit one invented general inquiry
+and one invented lending application in a normal browser, and confirm each
+arrives once. Confirm that an unverified request to the preview yields a 403
+and no notification. If verification returns 503, inspect BotID/OIDC and do not
+promote the preview. Run `npm test`, `npm run lint`, and `npm run build` locally;
+these checks mock the verifier and mail provider, so they do not establish a
+live Vercel challenge or delivery result. Review BotID traffic after rollout.
+
 
 **Request body:**
 
@@ -183,7 +199,7 @@ rows, appended to the notification email.
 **Response:**
 
 ```json
-{ "success": true, "message": "Inquiry logged." }
+{ "success": true, "message": "Inquiry received. Our team will review your submission and follow up directly." }
 ```
 
 ---

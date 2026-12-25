@@ -8,7 +8,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import net from 'net';
 import { createServer as createViteServer } from 'vite';
-import { processInquiry } from './api/inquiry';
+import inquiryHandler from './api/inquiry';
 
 // Load environmental parameters
 dotenv.config();
@@ -46,10 +46,7 @@ async function findAvailablePort(startPort: number): Promise<number> {
 }
 
 // REST API endpoint: Strategic partnership inquiry submission
-app.post('/api/inquiry', async (req, res) => {
-  const result = await processInquiry(req.body);
-  res.status(result.status).json(result.body);
-});
+app.post('/api/inquiry', inquiryHandler);
 
 // Configure Vite middleware or production build output pipelines
 async function startServer() {
